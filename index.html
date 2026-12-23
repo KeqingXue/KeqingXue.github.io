@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfcf9">
+  <title>Keqing Xue · Medical AI Research</title>
+  <meta name="description" content="Keqing Xue is a computer science undergraduate at Central South University, researching test-time adaptation and data-efficient medical image segmentation.">
+  <link rel="canonical" href="https://keqingxue.github.io/">
+  <meta property="og:title" content="Keqing Xue · Medical AI Research">
+  <meta property="og:description" content="Research in test-time adaptation and data-efficient medical image segmentation at Central South University.">
+  <meta property="og:image" content="https://keqingxue.github.io/assets/yuelu.webp">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/crimson-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="SynerTTA/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9.2"/><path d="M3 12h18"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3.2 6.1 7.5 5.6a2.2 2.2 0 0 0 2.6 0l7.5-5.6"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.11.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.3-1.69-1.3-1.69-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.28 3.4.98.1-.76.4-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.46-2.3 1.2-3.11-.12-.29-.52-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.05 11.05 0 0 1 5.84 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.79.12 3.08.75.81 1.2 1.84 1.2 3.11 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.16c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5L13.5 2Z"/><path d="M13 2.5V9h6.5M8 13h8M8 17h6"/></symbol>
+    <symbol id="website" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="2.4"/><path d="M2 9h20M5.5 6.3h.1m2.9 0h.1"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M4 16h6V9H3v6c0 3 2 5 5 5M15 16h6V9h-7v6c0 3 2 5 5 5" transform="translate(0 -2)"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2h1"/></symbol>
+  </svg>
+  <a class="skip" href="#about" data-zh="跳至正文">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="mark" href="#about" aria-label="Keqing Xue">K<span>X</span><i>.</i></a>
+      <nav id="nav" aria-label="Main">
+        <a href="#about" aria-current="location" data-zh="关于我">About</a>
+        <a href="#research" data-zh="研究">Research</a>
+        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#contact" data-zh="联系">Contact</a>
+      </nav>
+      <button class="language" type="button" aria-label="切换至中文"><svg class="icon"><use href="#globe"/></svg><span>中文</span></button>
+      <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" id="about" aria-labelledby="name">
+      <div class="bio">
+        <h1 id="name">Keqing Xue</h1>
+        <p><span data-zh="我在">I’m a computer science undergraduate at </span><a class="campus" href="https://www.csu.edu.cn/" data-zh="中南大学">Central South University</a><span data-zh="攻读计算机科学与技术学士学位，现居湖南长沙。"> in Changsha, China.</span></p>
+        <p data-zh="我研究医学图像分析，关注模型如何适应新的临床环境，以及如何用少量标注数据学习。">I study how medical imaging models adapt to new clinical settings and learn from limited labeled data.</p>
+        <div class="actions">
+          <a href="mailto:8208231713@csu.edu.cn"><svg class="icon"><use href="#mail"/></svg><span data-zh="邮箱">Email</span></a>
+          <a href="https://github.com/KeqingXue"><svg class="icon"><use href="#git"/></svg>GitHub</a>
+          <a href="assets/Keqing-Xue-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)"><svg class="icon"><use href="#file"/></svg><span data-zh="简历">CV</span></a>
+        </div>
+      </div>
+      <img class="landscape" src="assets/yuelu.webp" alt="" width="1536" height="1024" fetchpriority="high">
+    </section>
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title"><span data-zh="代表性研究">Selected Research</span></h2>
+      <article class="study">
+        <a class="painting scale" href="SynerTTA/" aria-label="SynerTTA" data-project><img src="assets/research.webp" width="1080" height="1080" alt=""></a>
+        <div>
+          <div class="study-name">
+            <h3><a href="SynerTTA/" data-project>SynerTTA</a></h3>
+            <span class="venue">ICLR 2027</span>
+          </div>
+          <p class="paper-title" data-zh="从贝叶斯视角思考非平稳测试时适应中的稳定性与可塑性困境">Thinking the Stability-Plasticity Dilemma in Non-Stationary Test-Time Adaptation from a Bayesian Perspective</p>
+          <p class="authors"><strong>Keqing Xue</strong>, Rongchang Zhao, Shuo Li</p>
+          <div class="resources">
+            <a href="SynerTTA/" data-project><svg class="icon"><use href="#website"/></svg><span data-zh="项目主页">Project page</span></a>
+            <a href="SynerTTA/#results" data-project><svg class="icon"><use href="#file"/></svg><span data-zh="实验结果">Results</span></a>
+            <a href="SynerTTA/#citation" data-project><svg class="icon"><use href="#quote"/></svg><span data-zh="引用">Cite</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="study">
+        <div class="painting scans"><img src="assets/research.webp" width="1080" height="1080" loading="lazy" alt=""></div>
+        <div>
+          <div class="study-name"><h3>MedSegRoute</h3><span class="ongoing" data-zh="研究进行中">Ongoing</span></div>
+          <p class="paper-title" data-zh="基于任务亲和性的数据路由，用有限标注提升医学图像分割效率">Task-Affinity-Guided Data Routing for Data-Efficient Medical Segmentation</p>
+          <p class="authors" data-zh="导师为加州大学欧文分校 Xiaohui Xie 教授和香港城市大学 Xinke Li 教授。">Advised by Xiaohui Xie (UC Irvine) and Xinke Li (City University of Hong Kong)</p>
+          <details class="research-details">
+            <summary><span data-zh="研究方法">Research details</span></summary>
+            <p data-zh="当一个新的分割任务只有少量标注图像时，哪些已有数据最有用？我用梯度估计 16 个任务之间的迁移效果，再通过三折交叉拟合筛选辅助样本，与随机选取和使用全部辅助数据的方案做对比。">Which images from existing datasets help a new segmentation task when labels are scarce? I estimate transfer between 16 tasks using gradients, then use three-fold cross-fitting to select auxiliary images. I compare those selections with random samples and the full auxiliary datasets.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title"><span data-zh="其他项目">Other Projects</span></h2>
+      <details class="work">
+        <summary><span data-zh="YuJing ZhiKang 医疗康复平台">YuJing ZhiKang Medical Rehabilitation Center</span><span class="dates" data-zh="2025 年 3 月至 2026 年 3 月">Mar 2025 – Mar 2026</span></summary>
+        <p data-zh="我参与开发连接医院、社区和家庭的康复云平台，设计了 AI 辅助预诊系统，并用 LSTM 模型分析患者完成训练的情况，据此调整康复计划。">I worked on a rehabilitation platform connecting hospitals, communities, and homes. I designed an AI-assisted intake system and built an LSTM model that adjusts rehabilitation plans based on how closely patients follow prescribed exercises.</p>
+      </details>
+      <details class="work">
+        <summary><span data-zh="基于分布式数字身份的软件可信识别系统">Software Trust and Decentralized Identity</span><span class="dates" data-zh="2024 年 12 月至 2025 年 8 月">Dec 2024 – Aug 2025</span></summary>
+        <p data-zh="我设计并部署了 Hyperledger Fabric 网络，编写链码来创建和验证软件身份，并整合组件分析、安全审计和源码溯源功能。">I designed and deployed a Hyperledger Fabric network and wrote chaincode to create and verify software identities. The system combines component analysis, security auditing, and source code traceability.</p>
+      </details>
+      <details class="work">
+        <summary><span data-zh="智慧居家健康产品适老性评估系统">Age-Friendly Smart Home Health Care</span><span class="dates" data-zh="2024 年 2 月至 2025 年 3 月">Feb 2024 – Mar 2025</span></summary>
+        <p data-zh="我用 Django 和 Bootstrap 搭建了评估平台，将多维适老性指标纳入统一的评估流程，帮助研究人员判断智能居家健康产品是否符合老年人的需求。">I built a Django and Bootstrap application to evaluate how well smart home health products meet older adults’ needs. It gives reviewers a consistent set of criteria and simplifies the manual assessment process.</p>
+      </details>
+    </section>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><span data-zh="联系我">Get in Touch</span></h2>
+      <div class="contact-row">
+        <div class="address">
+          <a href="mailto:8208231713@csu.edu.cn">8208231713@csu.edu.cn</a>
+          <button class="copy" type="button" aria-label="Copy email address"><svg class="icon"><use href="#copy"/></svg></button>
+          <span class="feedback" role="status"></span>
+        </div>
+        <p data-zh="研究之外，我喜欢音乐剧和爵士乐。">Away from research, I’m a fan of musicals and jazz.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© Keqing Xue</span>
+    <a href="#about" data-zh="回到顶部">Back to top</a>
+  </footer>
+</body>
+</html>

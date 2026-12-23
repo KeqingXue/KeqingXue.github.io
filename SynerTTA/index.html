@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050610">
+  <title>SynerTTA — Balancing stability and plasticity · ICLR 2027</title>
+  <link rel="canonical" href="https://keqingxue.github.io/SynerTTA/">
+  <meta name="description" content="A Bayesian approach to balancing adaptation and retention in medical vision–language models under changing test distributions.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="balance.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="menu-icon" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header>
+    <div class="shell header-row">
+      <a href="#overview" class="brand" aria-label="SynerTTA"><img src="assets/mark.svg" alt="" width="40" height="37">SynerTTA</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+        <a href="#method" data-zh="方法">Method</a>
+        <a href="#results" data-zh="实验结果">Results</a>
+        <a href="#citation" data-zh="引用">Citation</a>
+      </nav>
+      <div class="header-actions">
+        <button class="language" type="button" aria-label="切换到中文"><svg class="icon"><use href="#globe"/></svg><span>中文</span></button>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu"><svg class="icon"><use href="#menu-icon"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="overview">
+      <div class="shell hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="conference"><span class="light"></span>ICLR 2027</span><span class="separator"></span><span data-zh="测试时适应">Test-Time Adaptation</span></div>
+          <h1><span data-zh="在稳定与可塑之间，">Balancing stability</span><em data-zh="找到动态平衡。">and plasticity.</em></h1>
+          <div class="byline"><a href="../" data-home>Keqing Xue</a>, Rongchang Zhao, Shuo Li</div>
+          <p data-zh="SynerTTA 让医学视觉语言模型在推理时权衡新旧知识。预测越可靠，模型越侧重从新图像中学习。预测越不确定，就越依靠预训练模型。"><strong>SynerTTA</strong> helps medical vision–language models learn from new images when predictions are reliable and lean on prior knowledge when uncertain.</p>
+          <div class="actions">
+            <a class="button primary" href="#method"><svg class="icon"><use href="#layers"/></svg><span data-zh="探索方法">Explore method</span></a>
+            <a class="button secondary" href="#results"><svg class="icon"><use href="#file"/></svg><span data-zh="查看结果">View results</span></a>
+          </div>
+        </div>
+        <div class="art" role="group" aria-label="Stability and plasticity">
+          <div class="scale-stage">
+            <canvas id="scale" width="1520" height="960" aria-hidden="true"></canvas>
+            <div class="pan-label stable"><strong data-zh="稳定性">Stability</strong><span data-zh="保留已有知识">Retain knowledge</span></div>
+            <div class="pan-label plastic"><strong data-zh="可塑性">Plasticity</strong><span data-zh="学习新信息">Learn from new data</span></div>
+          </div>
+          <div class="scale-controls">
+            <button class="motion" type="button" aria-label="Pause animation" title="Pause animation"><svg class="icon"><use href="#pause"/></svg></button>
+            <div class="scale-slider">
+              <label for="scale-reliability"><span data-zh="预测可靠性">Prediction reliability</span><output for="scale-reliability" aria-live="off">0.65</output></label>
+              <input id="scale-reliability" type="range" min="0" max="100" value="65" aria-describedby="scale-explanation">
+              <span id="scale-explanation" class="sr-only" data-zh="滑块向左倾向保留源特征，向右倾向学习伪标签。手动调整后，按播放可恢复自动演示。">Move left to favor source features or right to favor fitting pseudo-labels. Adjusting the slider stops automatic playback. Press play to resume.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="shell metrics">
+        <div><strong>8</strong><span data-zh="医学数据集">Medical datasets</span></div>
+        <div><strong>3</strong><span data-zh="影像模态">Imaging modalities</span></div>
+        <div><strong>+8.51<small data-zh=" 个百分点"> pp</small></strong><span data-zh="平均准确率增幅">Avg. accuracy gain</span></div>
+        <div><strong>+5.71<small data-zh=" 个百分点"> pp</small></strong><span data-zh="平均 Macro-F1 增幅">Avg. Macro-F1 gain</span></div>
+      </div>
+    </section>
+
+    <section class="light-section" id="method">
+      <div class="shell section-pad">
+        <div class="section-intro">
+          <div>
+            <p class="kicker" data-zh="稳定性与可塑性的矛盾">The dilemma</p>
+            <h2><span data-zh="数据变了，">The data changes.</span><br><em data-zh="模型该学什么？">What should change with it?</em></h2>
+          </div>
+          <div class="prose">
+            <p data-zh="同一种疾病，换一台眼底相机拍，图像可能就变了。换一家医院，患者中患病的比例也可能不同。模型只看到新到的一小批无标签图像，如何区分这两种变化？">A new retinal camera can change how a disease looks. A new clinic can change how often it appears. All the model sees is a small batch of unlabeled images.</p>
+            <p data-zh="一味追随当前批次，模型可能逐渐遗忘旧知识。完全冻结模型，又会错过新的规律。SynerTTA 用贝叶斯分解将类别比例的变化与图像证据的变化分开处理。">Updating on every prediction risks reinforcing mistakes. Freezing the model leaves it unable to learn. SynerTTA uses Bayes’ rule to separate changes in class prevalence from changes in visual evidence.</p>
+          </div>
+        </div>
+        <div class="method-grid">
+          <div class="steps">
+            <p class="kicker" data-zh="从理论到方法">From bound to method</p>
+            <h2 data-zh="每次更新，三个判断。">Three decisions per update.</h2>
+            <div class="step">
+              <button aria-controls="prior-panel" aria-expanded="false" type="button"><span data-zh="类别比例变了吗？">Has the class mix changed?</span><span class="plus"></span></button>
+              <div class="step-copy" hidden>
+                <p data-zh="RWLA 根据历史估计和当前批次的预测更新类别先验。批次越不确定，先验更新越慢，避免几个模糊样本覆盖已有信息。">Reliability-Weighted Logits Adjustment (RWLA) combines the previous class prior with the current batch estimate. An uncertain batch has less influence on the prior used to correct predictions.</p>
+                <div class="finding" data-zh="MESSIDOR 类别比例突变时，固定步长 RWLA 的伪标签准确率为 60.13%，逐批替换为 56.71%。">With an abrupt shift on MESSIDOR, fixed-step RWLA reached 60.13% pseudo-label accuracy versus 56.71% for per-batch replacement.</div>
+              </div>
+            </div>
+            <div class="step active">
+              <button aria-controls="trust-panel" aria-expanded="true" type="button"><span data-zh="这次预测有多可靠？">How much can we trust a prediction?</span><span class="plus"></span></button>
+              <div class="step-copy">
+                <p data-zh="预测熵越低，模型越重视拟合伪标签。预测不确定时，模型更倾向于让当前图像的特征接近冻结源模型的特征。这里的置信度只是可靠性的估计。">Low-entropy predictions give more weight to learning from pseudo-labels. When predictions are uncertain, the model gives more weight to matching the frozen model’s features on the same image. Confidence is a proxy for reliability.</p>
+                <div class="finding" data-zh="与固定权重相比，平均准确率从 48.61% 提升至 48.83%，两者的 Macro-F1 均为 41.31%。">Adaptive weighting raised mean accuracy from 48.61% to 48.83% over fixed weighting. Both reached 41.31% Macro-F1.</div>
+              </div>
+            </div>
+            <div class="step">
+              <button aria-controls="mask-panel" aria-expanded="false" type="button"><span data-zh="哪些参数值得更新？">Which parameters should move?</span><span class="plus"></span></button>
+              <div class="step-copy" hidden>
+                <p data-zh="GSPM 根据当前批次的梯度范数对归一化层的缩放和偏置参数组排序。给定更新预算，只保留梯度较小的组，让每一步变化更保守。">Gradient-Sensitive Parameter Masking (GSPM) ranks normalization scales and biases by their gradient norms. For a fixed budget, it keeps gradients in the least sensitive groups to limit how far each update moves the model.</p>
+                <div class="finding" data-zh="在相同更新预算下，GSPM 在 MESSIDOR 上的在线 Macro-F1 为 52.60%，随机选择为 43.64%。">On MESSIDOR, GSPM reached 52.60% online Macro-F1 versus 43.64% for random selection at the same budget.</div>
+              </div>
+            </div>
+          </div>
+          <div class="demo">
+            <div id="prior-panel" class="demo-panel" hidden>
+              <div class="demo-meta"><span data-zh="先验校正">Prior correction</span><span>RWLA</span></div>
+              <h3 data-zh="小批次能改变多少？">How quickly should the prior move?</h3>
+              <div class="prior-bars" aria-hidden="true"></div>
+              <div class="legend"><span data-zh="历史先验">Previous prior</span><span data-zh="更新后先验">Updated prior</span></div>
+              <label for="batch-quality"><span data-zh="批次可靠性">Batch reliability</span><output for="batch-quality"></output></label>
+              <input id="batch-quality" type="range" min="0" max="100" value="75">
+              <p class="demo-note" data-zh="五类示例。固定基础步长为 0.5，观察批次可靠性如何改变先验的更新幅度。">Five illustrative classes. The base step is fixed at 0.5 so you can see how reliability changes the update.</p>
+            </div>
+            <div id="trust-panel" class="demo-panel">
+              <div class="demo-meta"><span data-zh="可靠性加权">Reliability weighting</span><span data-zh="公式 12">Eq. 12</span></div>
+              <h3 data-zh="一幅图像，两种学习信号。">One image, two learning signals.</h3>
+              <div class="balance-labels">
+                <div><span data-zh="保留源特征">Anchor to source</span><strong id="source-weight">35%</strong></div>
+                <div><span data-zh="学习伪标签">Fit pseudo-label</span><strong id="target-weight">65%</strong></div>
+              </div>
+              <div class="balance" aria-hidden="true"><i></i><i></i></div>
+              <label for="reliability"><span data-zh="预测可靠性">Prediction reliability</span><output for="reliability">0.65</output></label>
+              <input id="reliability" type="range" min="0" max="100" value="65">
+              <p class="demo-note" data-zh="拖动滑块，观察两项的系数如何变化。示例取 λ = 1，百分比表示权重。">Move the slider to change the two loss weights. This example uses λ = 1, so the weights sum to 100%.</p>
+            </div>
+            <div id="mask-panel" class="demo-panel" hidden>
+              <div class="demo-meta"><span data-zh="选择性更新">Selective updates</span><span>GSPM</span></div>
+              <h3 data-zh="让敏感参数少动一点。">Keep the smaller gradients.</h3>
+              <div class="mask-bars" aria-hidden="true"></div>
+              <div class="legend"><span data-zh="保留梯度">Selected</span><span data-zh="屏蔽梯度">Masked</span></div>
+              <label for="budget"><span data-zh="更新的参数组">Update budget</span><output for="budget"></output></label>
+              <input id="budget" type="range" min="1" max="12" value="5">
+              <p class="demo-note" data-zh="每根柱代表一组参数，柱高表示梯度敏感度。拖动滑块，改变可以保留梯度的组数。">Each bar is an illustrative parameter group. Its height shows gradient sensitivity. Change the budget to see which groups retain their gradients.</p>
+            </div>
+          </div>
+        </div>
+        <details class="bound">
+          <summary><span data-zh="贝叶斯泛化误差界如何指导这三个判断？">How does the Bayesian Generalization Error Bound guide these decisions?</span><svg class="icon"><use href="#chevron"/></svg></summary>
+          <div class="bound-body">
+            <p data-zh="在每个适应步骤，BGEB 将目标风险的上界分成六项：当前拟合误差、有限批次不确定性、源风险锚点、参数漂移、类别先验偏差和类条件分布偏移。">At each step, BGEB bounds target risk using six terms. These capture current fitting, finite-batch uncertainty, source risk, parameter drift, prior mismatch, and class-conditional shift.</p>
+            <p data-zh="RWLA 针对先验偏差。可靠性加权协调当前拟合与特征锚定。类条件偏移启发了归一化参数的选择，而 GSPM 限制了有限批次复杂度项中的损失函数类。理论还将遗忘与参数更新的累计路径长度联系起来。">RWLA targets prior mismatch. Reliability weighting balances fitting against feature drift. Class-conditional shift motivates adapting normalization parameters, and GSPM restricts the loss class in the finite-batch term. The analysis also relates forgetting to the cumulative distance traveled by the parameters.</p>
+            <a class="text-link" href="#results" data-zh="查看实验对比">Compare results</a>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="results" class="shell section-pad">
+      <p class="kicker" data-zh="实验结果">Results</p>
+      <div class="results-heading">
+        <h2><span data-zh="八个数据集，">Eight datasets.</span><br><em data-zh="三种医学影像模态。">Three imaging modalities.</em></h2>
+        <p data-zh="我们在眼底照片、组织病理图像和胸部 X 光片上比较了 13 个基线。八个数据集等权平均后，SynerTTA 的准确率比 StatA 高 8.51 个百分点，Macro-F1 比 DOTA 高 5.71 个百分点。">We compared 13 baselines on retinal photographs, histology slides, and chest X-rays. Averaged equally across datasets, SynerTTA led StatA by 8.51 percentage points in accuracy and DOTA by 5.71 points in Macro-F1.</p>
+      </div>
+      <div class="chart-controls">
+        <div class="segmented" role="group" aria-label="Metric">
+          <button type="button" aria-pressed="true" data-zh="准确率">Accuracy</button>
+          <button type="button" aria-pressed="false">Macro-F1</button>
+        </div>
+        <div class="select-wrap">
+          <select id="dataset" aria-label="Dataset">
+            <option data-zh="八个数据集平均值">All datasets · average</option>
+            <optgroup label="Ophthalmology" data-zh-label="眼科"><option>MESSIDOR</option><option>MMAC</option><option>FIVES</option></optgroup>
+            <optgroup label="Histology" data-zh-label="组织病理"><option>SICAPv2</option><option>Skin</option><option>NCT-CRC</option></optgroup>
+            <optgroup label="Chest X-ray" data-zh-label="胸部 X 光"><option>NIH-LT</option><option>Covid</option></optgroup>
+          </select>
+          <svg class="icon"><use href="#chevron"/></svg>
+        </div>
+      </div>
+      <div class="chart" aria-live="polite"></div>
+      <div class="chart-footer">
+        <button type="button" class="text-link" id="all-methods" aria-expanded="false">Show all 14 methods</button>
+        <span data-zh="分数越高越好">Higher is better</span>
+      </div>
+      <div class="retention">
+        <h3 data-zh="当数据回到原来的样子">When the original conditions return</h3>
+        <p data-zh="在 MESSIDOR 上，图像亮度逐渐变化后又恢复。SynerTTA 的在线 Macro-F1 达到 59.93%，比冻结模型高 5.02 个百分点。但在固定的原始图像留出集上，Macro-F1 从 71.03% 降到 58.97%，恢复原亮度后进一步降至 54.12%。在线适应仍伴随着遗忘。">As MESSIDOR images gradually changed in brightness and then returned to normal, SynerTTA reached 59.93% online Macro-F1, 5.02 points above the frozen model. On a fixed set of unmodified images, Macro-F1 fell from 71.03% to 58.97% and then to 54.12% after the return. Forgetting remains a challenge even as online performance improves.</p>
+      </div>
+    </section>
+    <section id="citation" class="light-section">
+      <div class="shell section-pad citation-grid">
+        <div>
+          <p class="kicker" data-zh="论文与引用">Paper &amp; citation</p>
+          <h2 data-zh="引用本研究">Cite this work.</h2>
+          <a class="text-link" href="mailto:8208231713@csu.edu.cn?subject=SynerTTA%20paper%20request" data-zh="发邮件索取论文">Request the paper by email</a>
+        </div>
+        <div class="citation-copy">
+          <p>Thinking the Stability-Plasticity Dilemma in Non-Stationary Test-Time Adaptation from a Bayesian Perspective</p>
+          <span><a href="../" data-home>Keqing Xue</a>, Rongchang Zhao, Shuo Li</span>
+          <span>International Conference on Learning Representations, 2027</span>
+          <div class="bib-actions">
+            <button id="copy-reference" type="button" class="button"><svg class="icon"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+            <button class="text-link" type="button" id="show-reference" aria-expanded="false" aria-controls="bibtex">View BibTeX</button>
+          </div>
+          <pre id="bibtex" hidden tabindex="0">@inproceedings{xue2027thinking,
+  author = {Xue, Keqing and Zhao, Rongchang and Li, Shuo},
+  title = {Thinking the Stability-Plasticity Dilemma in
+           Non-Stationary Test-Time Adaptation from a
+           {Bayesian} Perspective},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><a href="#overview" class="brand"><img src="assets/mark.svg" alt="" width="34" height="31">SynerTTA</a><a href="../" data-home data-zh="Keqing Xue 的主页">Keqing Xue’s homepage</a></footer>
+</body>
+</html>
