@@ -11,8 +11,10 @@
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theory.css">
   <script defer src="balance.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="theory.js"></script>
 </head>
 <body>
   <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -30,6 +32,7 @@
       <a href="#overview" class="brand" aria-label="SynerTTA"><img src="assets/mark.svg" alt="" width="40" height="37">SynerTTA</a>
       <nav id="navigation" aria-label="Main">
         <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+        <a href="#theory" data-zh="理论">Theory</a>
         <a href="#method" data-zh="方法">Method</a>
         <a href="#results" data-zh="实验结果">Results</a>
         <a href="#citation" data-zh="引用">Citation</a>
@@ -48,9 +51,9 @@
           <div class="eyebrow"><span class="conference"><span class="light"></span>ICLR 2027</span><span class="separator"></span><span data-zh="测试时适应">Test-Time Adaptation</span></div>
           <h1><span data-zh="在稳定与可塑之间，">Balancing stability</span><em data-zh="找到动态平衡。">and plasticity.</em></h1>
           <div class="byline"><a href="../" data-home>Keqing Xue</a>, Rongchang Zhao, Shuo Li</div>
-          <p data-zh="SynerTTA 让医学视觉语言模型在推理时权衡新旧知识。预测越可靠，模型越侧重从新图像中学习。预测越不确定，就越依靠预训练模型。"><strong>SynerTTA</strong> helps medical vision–language models learn from new images when predictions are reliable and lean on prior knowledge when uncertain.</p>
+          <p data-zh="SynerTTA 从贝叶斯视角推导出泛化误差上界，指导医学视觉语言模型在测试时权衡何时学习新信息、何时保留已有知识。"><strong>SynerTTA</strong> uses a Bayes-factorized risk bound to guide when medical vision–language models should learn from new images and when they should lean on prior knowledge.</p>
           <div class="actions">
-            <a class="button primary" href="#method"><svg class="icon"><use href="#layers"/></svg><span data-zh="探索方法">Explore method</span></a>
+            <a class="button primary" href="#theory"><svg class="icon"><use href="#layers"/></svg><span data-zh="探索理论">Explore the theory</span></a>
             <a class="button secondary" href="#results"><svg class="icon"><use href="#file"/></svg><span data-zh="查看结果">View results</span></a>
           </div>
         </div>
@@ -78,22 +81,142 @@
       </div>
     </section>
 
-    <section class="light-section" id="method">
+    <section class="light-section" id="theory">
       <div class="shell section-pad">
         <div class="section-intro">
           <div>
-            <p class="kicker" data-zh="稳定性与可塑性的矛盾">The dilemma</p>
-            <h2><span data-zh="数据变了，">The data changes.</span><br><em data-zh="模型该学什么？">What should change with it?</em></h2>
+            <p class="kicker" data-zh="贝叶斯分解">The Bayesian perspective</p>
+            <h2><span data-zh="同一幅图像，">One image.</span><br><em data-zh="两种分布偏移。">Two kinds of shift.</em></h2>
           </div>
           <div class="prose">
-            <p data-zh="同一种疾病，换一台眼底相机拍，图像可能就变了。换一家医院，患者中患病的比例也可能不同。模型只看到新到的一小批无标签图像，如何区分这两种变化？">A new retinal camera can change how a disease looks. A new clinic can change how often it appears. All the model sees is a small batch of unlabeled images.</p>
-            <p data-zh="一味追随当前批次，模型可能逐渐遗忘旧知识。完全冻结模型，又会错过新的规律。SynerTTA 用贝叶斯分解将类别比例的变化与图像证据的变化分开处理。">Updating on every prediction risks reinforcing mistakes. Freezing the model leaves it unable to learn. SynerTTA uses Bayes’ rule to separate changes in class prevalence from changes in visual evidence.</p>
+            <p data-zh="换一家医院，某种疾病的比例可能变了。换一台眼底相机，同一种疾病拍出来的样子也可能变。贝叶斯分解把两种变化分开，让我们看清先验校正能解决哪一部分。">A new clinic can change how common a disease is. A new retinal camera can change how the same disease looks. Bayes’ rule separates these shifts and shows what prior correction can fix.</p>
+            <div class="factorization" aria-label="P(X,Y) = π(Y) P(X|Y)">
+              <span>P(X,Y)<small data-zh="联合分布">Joint</small></span><b>=</b>
+              <span>π(Y)<small data-zh="类别先验">Class prior</small></span><b>×</b>
+              <span>P(X|Y)<small data-zh="类条件分布">Likelihood</small></span>
+            </div>
           </div>
         </div>
+        <div class="bayes-lab" id="bayes">
+          <div class="lab-top">
+            <h3 data-zh="先验校准后，还差多少？">What can prior correction fix?</h3>
+            <div class="cases" role="group" aria-label="Examples">
+              <button type="button" data-case="both" aria-pressed="true" data-zh="两种偏移">Both shifts</button>
+              <button type="button" data-case="match" aria-pressed="false" data-zh="校准先验">Match the prior</button>
+              <button type="button" data-case="pure" aria-pressed="false" data-zh="仅先验变化">Prior shift only</button>
+            </div>
+          </div>
+          <div class="bayes-grid">
+            <figure class="density">
+              <div class="curve-key">
+                <span class="key-a" data-zh="类别 A">Class A</span><span class="key-b" data-zh="类别 B">Class B</span>
+                <span class="key-est" data-zh="先验校正后">Prior-corrected</span><span class="key-real" data-zh="真实目标域">True target</span>
+              </div>
+              <svg id="densities" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+              <figcaption data-zh="竖线固定在同一幅图像的特征值 x。对每组曲线，A 的高度除以 A、B 高度之和，就是这幅图像属于 A 的后验概率。">The vertical line marks one image at feature value x. For each pair of curves, divide A’s height by the sum of both heights to get the posterior probability of A.</figcaption>
+            </figure>
+            <div class="bayes-side">
+            <div class="post-heading" data-zh="示例图像属于 A 的概率">Probability of A for this example</div>
+              <div class="post-values">
+                <div><span data-zh="先验校正后">Prior-corrected</span><strong id="post-est"></strong></div>
+                <div><span data-zh="真实目标域">True target</span><strong id="post-real"></strong></div>
+              </div>
+              <label for="estimate"><span data-zh="A 的估计先验">Estimated prior of A</span><output for="estimate"></output></label>
+              <input type="range" id="estimate" min="5" max="65" value="34" aria-describedby="true-prior">
+              <div id="true-prior" data-zh="A 的真实比例从源域的 50% 降至目标域的 25%。">A accounts for 50% of the source and 25% of the target.</div>
+              <label for="shift"><span data-zh="类内外观偏移">Within-class visual shift</span><output for="shift"></output></label>
+              <input type="range" id="shift" min="0" max="90" value="45">
+              <p class="bayes-reading" id="bayes-reading"></p>
+            </div>
+          </div>
+          <div class="linked-terms">
+            <div><span data-zh="先验失配项">Prior mismatch</span><b>2MΔ<sub>prior</sub></b><strong id="linked-prior"></strong></div>
+            <div><span data-zh="类条件偏移项">Conditional shift</span><b>2MΔ<sub>cond</sub></b><strong id="linked-cond"></strong></div>
+            <a class="text-link" href="#bound" data-zh="查看上界的全部六项">Explore all six terms</a>
+          </div>
+          <details class="assumptions">
+            <summary><span data-zh="示例设定与贝叶斯公式">Example setup and Bayes’ rule</span><svg class="icon"><use href="#chevron"/></svg></summary>
+            <p data-zh="这是一个假设的二分类例子。源域 A、B 的特征分别服从均值为 −1.1 和 1.1、标准差为 1 的高斯分布。目标域均值分别向左移动 d 和 d/2。图中固定 x = −0.65，纵轴是先验乘以类条件密度。">This illustrative binary example uses Gaussian features with source means −1.1 and 1.1 and unit standard deviation. The target means move left by d and d/2. The graph shows class prior times conditional density, with x fixed at −0.65.</p>
+            <p data-zh="虚线用源域似然与估计先验，实线用目标域似然与真实先验。式（7）取 τ = 1 时，校正后概率正比于源后验乘以估计先验与参考先验之比。在源预测已校准、先验估计准确且仅发生标签偏移时，这一校正可恢复目标后验。无标签测试流通常无法直接给出实线。">Dashed lines use source likelihoods and the estimated prior. Solid lines use the true target distribution, usually unknown in an unlabeled stream. In Eq. (7) with τ = 1, we multiply the calibrated source posterior by the estimated-to-reference prior ratio and normalize. This recovers the target posterior under pure label shift with the correct prior.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="bound">
+      <div class="shell section-pad">
+        <div class="bound-heading">
+          <div>
+            <p class="kicker" data-zh="定理 2.1 · 贝叶斯分解泛化误差上界">Theorem 2.1 · Bayes-factorized generalization bound</p>
+            <h2><span data-zh="六项，">Six terms.</span> <em data-zh="一个上界。">One bound.</em></h2>
+          </div>
+          <p data-zh="拖动任意滑块，观察六项如何叠加成目标风险上界。白线表示六项之和。试着把先验调到 25%，看看上界还能降低多少。">Move a slider to see how the six terms add up. The white line traces the upper bound on target risk. Try setting the estimated prior to 25%. How far does the bound fall?</p>
+        </div>
+        <div class="bound-lab">
+          <div class="bound-list">
+            <div class="input-heading">
+              <h3 data-zh="各项贡献">Term contributions</h3>
+              <button class="reset" type="button" id="reset" data-zh="恢复示例">Reset example</button>
+            </div>
+            <div class="term-list" role="group" aria-label="Bound contributions"></div>
+          </div>
+          <div class="bound-detail" id="bound-detail">
+            <div class="total-row">
+              <div>
+                <div class="bound-caption" data-zh="目标风险上界">Target risk bound</div>
+                <div class="bound-number">ε<sub>t</sub>(h) ≤ <strong id="total"></strong></div>
+              </div>
+              <div class="bound-compare"><span id="reference-value"></span><strong id="bound-delta"></strong></div>
+            </div>
+            <div class="curve-modes">
+              <div role="group" aria-label="Chart view" id="views">
+                <button type="button" aria-pressed="true" data-zh="上界曲线">Bound curve</button>
+                <button type="button" aria-pressed="false" data-zh="调整记录">History</button>
+              </div>
+              <button id="pin" type="button" data-zh="设为基准">Set baseline</button>
+            </div>
+            <svg id="sensitivity" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div id="axis-title"></div>
+            <div class="bound-legend"><span data-zh="总上界">Upper bound</span><span id="baseline-label"></span></div>
+            <p id="sum-note"></p>
+          </div>
+        </div>
+        <div class="term-explanation">
+          <div><h3 id="factor-title"></h3><div id="factor-eq"></div></div>
+          <p id="factor-explain"></p>
+          <p id="factor-method"></p>
+        </div>
+        <details class="assumptions">
+          <summary><span data-zh="式（3）的条件与示例计算">Equation 3 and assumptions</span><svg class="icon"><use href="#chevron"/></svg></summary>
+          <div class="full-equation">ε<sub>t</sub>(h) ≤ A<sub>t</sub> + U<sub>t</sub> + S<sub>t</sub> + D<sub>t</sub> + 2MΔ<sub>prior</sub> + 2MΔ<sub>cond</sub></div>
+          <p data-zh="在论文的有界度量型损失、给定历史的采样条件和局部 Lipschitz 条件下，该上界以至少 1 − δₜ 的概率对当步假设类中的所有 h 同时成立。若掩码或校正来自同一批次，需计入联合损失类。">With the paper’s bounded metric-type loss, conditional sampling setup and local Lipschitz assumption, the bound holds simultaneously for all admissible h at step t with probability at least 1 − δₜ. Masks or calibration selected on the same batch enter the joint loss class.</p>
+          <p data-zh="示例固定 M = 1、δₜ = 0.05、Lₛ,ₜ = 1。用上图的两类分布计算偏移项。若 q 是 A 的估计先验，则 Δprior = |q − 0.25|，Δcond = q·TV(d) + (1 − q)·TV(d/2)，其中 TV(a) = 2Φ(a/2) − 1，Φ 为标准正态分布函数。冻结模型的两类源风险默认取 0.18 和 0.08。">Here M = 1, δₜ = 0.05 and Lₛ,ₜ = 1. The two shifts use the distributions above. For estimated prior q of A, Δprior = |q − 0.25| and Δcond = q·TV(d) + (1 − q)·TV(d/2), where TV(a) = 2Φ(a/2) − 1 and Φ is the standard normal CDF. The two illustrative source risks start at 0.18 and 0.08.</p>
+            <p data-zh="这是一组敏感性分析。除明确联动的项外，其他输入保持固定。示例不模拟一次真实训练，模型在无标签批次上也无法直接测出所有项。">This sensitivity analysis holds other inputs fixed except for the linked terms. Real updates may change several inputs together, and some terms are unobservable without labels.</p>
+        </details>
+        <div class="timing">
+          <div>
+            <p class="kicker" data-zh="推论 2.1.2 · 流式风险">Corollary 2.1.2 · Sequential risk</p>
+            <h3 data-zh="为什么早期更新影响更久？">Why do early updates matter more?</h3>
+            <p data-zh="每次更新都增加了参数路径长度，进而影响遗忘上界。在整个测试流上，越早的更新会影响越多后续模型。保持步长不变，试试把同一步更新移到后面。">Each update adds to the path length that bounds forgetting. An early update also affects more of the models that follow. Move the same step through the stream to see its contribution to the average risk bound.</p>
+          </div>
+          <div class="time-plot">
+            <div class="time-meta"><span data-zh="该步对平均风险上界的贡献">Contribution to the average bound</span><strong id="time-cost"></strong></div>
+            <div id="time-bars" aria-hidden="true"></div>
+            <label for="when"><span data-zh="更新时刻 k">Update step k</span><output for="when"></output></label>
+            <input type="range" min="1" max="10" id="when" value="2">
+            <p id="time-eq"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light-section" id="method">
+      <div class="shell section-pad">
         <div class="method-grid">
           <div class="steps">
             <p class="kicker" data-zh="从理论到方法">From bound to method</p>
             <h2 data-zh="每次更新，三个判断。">Three decisions per update.</h2>
+            <p class="method-bridge" data-zh="SynerTTA 用先验校正减少先验失配，用可靠性加权协调拟合与锚定，再限制更新范围来控制复杂度和漂移。">SynerTTA targets prior mismatch with RWLA, balances fitting and anchoring using prediction reliability, and limits complexity and drift by updating selected parameters.</p>
             <div class="step">
               <button aria-controls="prior-panel" aria-expanded="false" type="button"><span data-zh="类别比例变了吗？">Has the class mix changed?</span><span class="plus"></span></button>
               <div class="step-copy" hidden>
@@ -149,14 +272,6 @@
             </div>
           </div>
         </div>
-        <details class="bound">
-          <summary><span data-zh="贝叶斯泛化误差界如何指导这三个判断？">How does the Bayesian Generalization Error Bound guide these decisions?</span><svg class="icon"><use href="#chevron"/></svg></summary>
-          <div class="bound-body">
-            <p data-zh="在每个适应步骤，BGEB 将目标风险的上界分成六项：当前拟合误差、有限批次不确定性、源风险锚点、参数漂移、类别先验偏差和类条件分布偏移。">At each step, BGEB bounds target risk using six terms. These capture current fitting, finite-batch uncertainty, source risk, parameter drift, prior mismatch, and class-conditional shift.</p>
-            <p data-zh="RWLA 针对先验偏差。可靠性加权协调当前拟合与特征锚定。类条件偏移启发了归一化参数的选择，而 GSPM 限制了有限批次复杂度项中的损失函数类。理论还将遗忘与参数更新的累计路径长度联系起来。">RWLA targets prior mismatch. Reliability weighting balances fitting against feature drift. Class-conditional shift motivates adapting normalization parameters, and GSPM restricts the loss class in the finite-batch term. The analysis also relates forgetting to the cumulative distance traveled by the parameters.</p>
-            <a class="text-link" href="#results" data-zh="查看实验对比">Compare results</a>
-          </div>
-        </details>
       </div>
     </section>
 
